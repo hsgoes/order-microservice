@@ -1,15 +1,12 @@
 package com.itau.order.microservice.infrastructure.adapters.output;
 
 import com.itau.order.microservice.application.domain.Order;
-import com.itau.order.microservice.application.domain.event.OrderStatusChangedEvent;
 import com.itau.order.microservice.infrastructure.entity.OrderEntity;
 import com.itau.order.microservice.infrastructure.repository.OrderRepository;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;

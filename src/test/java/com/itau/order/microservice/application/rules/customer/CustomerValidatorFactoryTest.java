@@ -5,7 +5,6 @@ import com.itau.order.microservice.application.rules.CustomerValidator;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CustomerValidatorFactoryTest {
 
