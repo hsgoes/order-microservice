@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 
 @RestController
 @RequestMapping(value = "/api/v1/orders")
@@ -43,8 +45,8 @@ public class OrderController implements OrderAPI {
 
     @Override
     @GetMapping(path = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<OrderResponse> getOrder(@PathVariable String id) {
-        Order result = service.getOrder(id);
+    public ResponseEntity<OrderResponse> getOrderByOrderId(@PathVariable String id) {
+        Order result = service.getOrderByOrderId(id);
 
         if (result == null) {
             return ResponseEntity.notFound().build();
@@ -56,9 +58,26 @@ public class OrderController implements OrderAPI {
     }
 
     @Override
-    @PatchMapping(path = "/cancel/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<OrderResponse> cancelOrder(String id) {
-        Order result = service.cancelOrder(id);
+    @GetMapping(path = "/customer/{customerId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<OrderResponse>> getOrderByCustomerId(@PathVariable String customerId) {
+        List<Order> result = service.getOrderByCustomerId(customerId);
+
+        if (result == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        List<OrderResponse> response =
+                result.stream()
+                .map(orderMapper::mapToResponse)
+                .toList();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    @PatchMapping(path = "/cancel/{orderId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<OrderResponse> cancelOrder(@PathVariable("id") String orderId) {
+        Order result = service.cancelOrder(orderId);
 
         if (result == null) {
             return ResponseEntity.notFound().build();

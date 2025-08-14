@@ -5,11 +5,15 @@ import com.itau.order.microservice.infrastructure.dtos.response.OrderResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 public interface OrderAPI {
 
     ResponseEntity<?> createOrder(OrderRequest request);
 
-    ResponseEntity<OrderResponse> getOrder(String id);
+    ResponseEntity<OrderResponse> getOrderByOrderId(String orderId);
 
-     ResponseEntity<OrderResponse> cancelOrder(@PathVariable("id") String id);
+    ResponseEntity<List<OrderResponse>> getOrderByCustomerId(String orderId);
+
+     ResponseEntity<OrderResponse> cancelOrder(String id);
 }

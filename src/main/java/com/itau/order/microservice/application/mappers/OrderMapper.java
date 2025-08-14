@@ -20,7 +20,7 @@ public class OrderMapper {
                 SalesChannel.valueOf(request.getSalesChannel()),
                 request.getPaymentMethod(),
                 request.getTotalMonthlyPremiumAmount(),
-                Double.parseDouble(request.getInsuredAmount()),
+                request.getInsuredAmount(),
                 request.getCoverages(),
                 request.getAssistances()
         );
@@ -38,7 +38,7 @@ public class OrderMapper {
                 order.getCreatedAt().toString(),
                 order.getFinishedAt() != null ? order.getFinishedAt().toString() : null,
                 order.getTotalMonthlyPremiumAmount(),
-                String.valueOf(order.getInsuredAmount()),
+                order.getInsuredAmount(),
                 order.getCoverages() != null ? order.getCoverages() : null,
                 order.getAssistances() != null ? order.getAssistances() : null,
                 order.getHistory().stream()

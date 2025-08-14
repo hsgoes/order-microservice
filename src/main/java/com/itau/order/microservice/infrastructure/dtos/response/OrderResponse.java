@@ -20,8 +20,8 @@ public class OrderResponse {
     private String paymentMethod;
     private String createdAt;
     private String finishedAt;
-    private String totalMonthlyPremiumAmount;
-    private String insuredAmount;
+    private double totalMonthlyPremiumAmount;
+    private double insuredAmount;
     private Map<String, Double> coverages;
     private List<String> assistances;
     private List<HistoryResponse> history;

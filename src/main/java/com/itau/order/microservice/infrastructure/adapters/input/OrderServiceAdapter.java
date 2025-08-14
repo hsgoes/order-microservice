@@ -13,6 +13,7 @@ import com.itau.order.microservice.application.rules.customer.CustomerValidatorF
 import com.itau.order.microservice.infrastructure.event.pub.EventPublisher;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -51,7 +52,7 @@ public class OrderServiceAdapter implements OrderServicePort {
 
     @Override
     public Order cancelOrder(String orderId) {
-        Order savedOrder = orderRepository.findOrderById(UUID.fromString(orderId));
+        Order savedOrder = orderRepository.findById(UUID.fromString(orderId));
 
         savedOrder.state(OrderState.CANCELED);
 
@@ -61,8 +62,13 @@ public class OrderServiceAdapter implements OrderServicePort {
     }
 
     @Override
-    public Order getOrder(String orderId) {
-        return orderRepository.findOrderById(UUID.fromString(orderId));
+    public Order getOrderByOrderId(String orderId) {
+        return orderRepository.findById(UUID.fromString(orderId));
+    }
+
+    @Override
+    public List<Order> getOrderByCustomerId(String customerId) {
+        return orderRepository.findByCustomerId(UUID.fromString(customerId));
     }
 
     private void changeOrderState(Order order) {

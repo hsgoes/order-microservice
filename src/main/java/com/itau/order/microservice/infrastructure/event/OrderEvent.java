@@ -19,7 +19,7 @@ public class OrderEvent {
     private Category category;
     private SalesChannel salesChannel;
     private String paymentMethod;
-    private String totalMonthlyPremiumAmount;
+    private double totalMonthlyPremiumAmount;
     private double insuredAmount;
     private Map<String, Double> coverages;
     private List<String> assistances;

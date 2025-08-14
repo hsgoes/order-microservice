@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -33,10 +34,17 @@ public class OrderRepositoryAdapter implements OrderRepositoryPort {
     }
 
     @Override
-    public Order findOrderById(UUID orderId) {
+    public Order findById(UUID orderId) {
         return repository.findById((orderId))
                 .map(OrderEntity::toDomain)
                 .orElseThrow(() -> new RuntimeException("Não foi encontrado um pedido com o id: " + orderId));
+    }
+
+    @Override
+    public List<Order> findByCustomerId(UUID customerId) {
+        return repository.findByCustomerId(customerId).stream()
+                .map(OrderEntity::toDomain)
+                .toList();
     }
 
     @EventListener

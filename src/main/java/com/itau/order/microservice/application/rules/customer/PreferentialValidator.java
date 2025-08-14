@@ -20,7 +20,7 @@ public class PreferentialValidator extends CustomerValidator {
             case RESIDENTIAL -> insuredAmount < MAXIMUM_RESIDENTIAL_INSURANCE_VALUE;
             case AUTO -> insuredAmount < MAXIMUM_AUTO_INSURANCE_VALUE;
             case OTHER -> insuredAmount <= MAXIMUM_OTHER_INSURANCE_VALUE;
-            default -> throw new IllegalArgumentException("Unknown insurance type: " + category);
+            default -> true;
         };
     }
 }

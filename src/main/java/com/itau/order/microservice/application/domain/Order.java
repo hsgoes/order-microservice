@@ -7,10 +7,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @Builder
@@ -22,7 +19,7 @@ public class Order {
     private Category category;
     private SalesChannel salesChannel;
     private String paymentMethod;
-    private String totalMonthlyPremiumAmount;
+    private double totalMonthlyPremiumAmount;
     private double insuredAmount;
     private Set<History> history;
     private Map<String, Double> coverages;
@@ -87,7 +84,7 @@ public class Order {
     }
 
     public static Order create(UUID customerId, UUID productId, Category category, SalesChannel salesChannel, String paymentMethod,
-                                 String totalMonthlyPremiumAmount, double insuredAmount, Map<String, Double> coverages,
+                                 double totalMonthlyPremiumAmount, double insuredAmount, Map<String, Double> coverages,
                                  List<String> assistances) {
 
         LocalDateTime actualDate = LocalDateTime.now();
@@ -102,7 +99,7 @@ public class Order {
                 .paymentMethod(paymentMethod)
                 .totalMonthlyPremiumAmount(totalMonthlyPremiumAmount)
                 .insuredAmount(insuredAmount)
-                .history(Set.of(new History(OrderState.RECEIVED, actualDate)))
+                .history(new HashSet<>(Set.of(new History(OrderState.RECEIVED, actualDate))))
                 .coverages(coverages)
                 .assistances(assistances)
                 .subscriptionAccepted(false)
@@ -114,7 +111,7 @@ public class Order {
     }
 
     public static Order restore(UUID id, UUID customerId, UUID productId, OrderState state, Category category, SalesChannel salesChannel, String paymentMethod,
-                                String totalMonthlyPremiumAmount, double insuredAmount, Set<History> history, Map<String, Double> coverages,
+                                double totalMonthlyPremiumAmount, double insuredAmount, Set<History> history, Map<String, Double> coverages,
                                 LocalDateTime createdAt, LocalDateTime updatedAt, LocalDateTime finishedAt, List<String> assistances,
                                 boolean subscriptionAccepted, boolean paymentAccepted) {
 

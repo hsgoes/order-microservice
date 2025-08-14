@@ -24,7 +24,7 @@ public class OrderEntity {
     private String state;
     private String salesChannel;
     private String paymentMethod;
-    private String totalMonthlyPremiumAmount;
+    private Double totalMonthlyPremiumAmount;
     private Double insuredAmount;
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<HistoryEntity> history;

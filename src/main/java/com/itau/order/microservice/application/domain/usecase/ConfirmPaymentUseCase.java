@@ -19,7 +19,11 @@ public class ConfirmPaymentUseCase {
     }
 
     public void execute(ConfirmPaymentInput input) {
-        Order order = repositoryPort.findOrderById(UUID.fromString(input.getOrderId()));
+        Order order = repositoryPort.findById(UUID.fromString(input.getOrderId()));
+
+        if(order == null) {
+            throw new IllegalArgumentException("Não foi possível encontrar o pedido com o ID: " + input.getOrderId());
+        }
 
         order.confirmPayment();
 

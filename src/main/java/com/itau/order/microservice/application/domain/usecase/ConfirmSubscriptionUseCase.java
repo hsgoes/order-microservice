@@ -19,7 +19,11 @@ public class ConfirmSubscriptionUseCase {
     }
 
     public void execute(ConfirmSubscriptionInput input) {
-        Order order = repositoryPort.findOrderById(UUID.fromString(input.getOrderId()));
+        Order order = repositoryPort.findById(UUID.fromString(input.getOrderId()));
+
+        if(order == null) {
+            throw new IllegalArgumentException("Não foi possível encontrar o pedido com o ID: " + input.getOrderId());
+        }
 
         order.confirmSubscription();
 

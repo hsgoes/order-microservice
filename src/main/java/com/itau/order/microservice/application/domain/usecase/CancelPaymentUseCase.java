@@ -19,7 +19,7 @@ public class CancelPaymentUseCase {
     }
 
     public void execute(CancelPaymentInput input) {
-        Order order = repositoryPort.findOrderById(UUID.fromString(input.getOrderId()));
+        Order order = repositoryPort.findById(UUID.fromString(input.getOrderId()));
 
         if(order != null) {
             order.state(OrderState.CANCELED);

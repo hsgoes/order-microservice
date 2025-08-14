@@ -6,7 +6,7 @@ CREATE TABLE orders (
     state VARCHAR(50),
     sales_channel VARCHAR(100),
     payment_method VARCHAR(50),
-    total_monthly_premium_amount VARCHAR(50),
+    total_monthly_premium_amount NUMERIC(15,2),
     insured_amount NUMERIC(15,2),
     subscription_accepted BOOLEAN NOT NULL DEFAULT FALSE,
     payment_accepted BOOLEAN NOT NULL DEFAULT FALSE,
