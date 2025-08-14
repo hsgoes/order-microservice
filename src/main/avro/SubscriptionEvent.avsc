@@ -1,0 +1,18 @@
+{
+  "namespace": "com.itau.order.microservice.infrastructure.event",
+  "type": "record",
+  "name": "SubscriptionEvent",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "productId", "type": "string" },
+    { "name": "customerId", "type": "string" },
+    {
+      "name": "subscriptionState",
+      "type": {
+        "type": "enum",
+        "name": "SubscriptionState",
+        "symbols": ["ACCEPTED", "DENIED"]
+      }
+    }
+  ]
+}

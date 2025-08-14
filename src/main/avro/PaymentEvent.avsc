@@ -1,0 +1,18 @@
+{
+  "namespace": "com.itau.order.microservice.infrastructure.event",
+  "type": "record",
+  "name": "PaymentEvent",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "productId", "type": "string" },
+    { "name": "customerId", "type": "string" },
+    {
+      "name": "paymentState",
+      "type": {
+        "type": "enum",
+        "name": "PaymentState",
+        "symbols": ["ACCEPTED", "DENIED"]
+      }
+    }
+  ]
+}

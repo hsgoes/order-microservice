@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  kafka:
+    properties:
+      schema.registry.url: http://localhost:8082
+      auto.register.schemas: true
+      use.latest.version: true
+      value.subject.name.strategy: io.confluent.kafka.serializers.subject.TopicNameStrategy
+      specific.avro.reader: true
+    bootstrap-servers: localhost:29092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      group-id: ${KAFKA_GROUP_ID:order_group}
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  application:
+    name:order-microservice
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    validateMigrationNaming: true
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:order_db}
+    username: ${DB_USERNAME:user}
+    password: ${DB_PASSWORD:pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+
+fraud:
+  service:
+    url: ${FRAUD_SERVICE_URL:http://localhost:8081/fraud}
+
+topics:
+  insurance-subscription:
+    topic-name: ${INSURANCE_SUBSCRIPTION_TOPIC:insurance-subscription-topic}
+  payment:
+    topic-name: ${PAYMENT_TOPIC:payment-topic}
+  order:
+    topic-name: ${ORDER_TOPIC:order-topic}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    url: /openapi.json
+    path: /swagger-ui

@@ -1,0 +1,13 @@
+{
+    "orderId": "8c325b0c-bafc-488e-a43e-48ab4528a835",
+    "customerId": "adc56d77-348c-4bf0-908f-22d402ee715c",
+    "productId": "1b2da7cc-b367-4196-8a78-9cfeec21f587",
+    "paymentState": "ACCEPTED"
+}
+
+{
+  "orderId": "9d6e2a15-7a0a-4b27-8e6a-2c4b87b4bdf5",
+  "productId": "2c8f2d3b-1b85-4f8f-9e2f-0f2b932d9c3a",
+  "customerId": "e6a1a5e7-9b3d-4b13-b9f3-7b42e2d8a4c0",
+  "paymentState": "ACCEPTED"
+}
