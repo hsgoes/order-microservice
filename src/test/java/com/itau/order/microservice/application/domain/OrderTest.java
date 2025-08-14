@@ -3,6 +3,7 @@ package com.itau.order.microservice.application.domain;
 import com.itau.order.microservice.application.enums.Category;
 import com.itau.order.microservice.application.enums.OrderState;
 import com.itau.order.microservice.application.enums.SalesChannel;
+import com.itau.order.microservice.application.exceptions.ApplicationException;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
@@ -110,7 +111,7 @@ class OrderTest {
                 .subscriptionAccepted(false)
                 .build();
 
-        IllegalStateException exception = assertThrows(IllegalStateException.class, order::confirmSubscription);
+        ApplicationException exception = assertThrows(ApplicationException.class, order::confirmSubscription);
         assertEquals("A ordem deve estar validada ou pendente para aceitar a assinatura.", exception.getMessage());
     }
 
@@ -133,7 +134,7 @@ class OrderTest {
                 .finishedAt(null)
                 .build();
 
-        IllegalStateException exception = assertThrows(IllegalStateException.class, order::finish);
+        ApplicationException exception = assertThrows(ApplicationException.class, order::finish);
         assertEquals("A ordem deve estar aprovada ou rejeitada para ser finalizada.", exception.getMessage());
     }
 }

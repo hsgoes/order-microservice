@@ -2,6 +2,7 @@ package com.itau.order.microservice.infrastructure.adapters.output;
 
 import com.itau.order.microservice.application.domain.Order;
 import com.itau.order.microservice.application.domain.event.OrderStatusChangedEvent;
+import com.itau.order.microservice.application.exceptions.ApplicationException;
 import com.itau.order.microservice.infrastructure.entity.OrderEntity;
 import com.itau.order.microservice.application.ports.output.OrderRepositoryPort;
 import com.itau.order.microservice.infrastructure.repository.OrderRepository;
@@ -29,7 +30,7 @@ public class OrderRepositoryAdapter implements OrderRepositoryPort {
             return repository.save(entity).toDomain();
         } catch (Exception e) {
             log.error("Error saving order: {}", e.getMessage());
-            throw new RuntimeException(e);
+            throw new ApplicationException("Erro ao salvar o pedido: " + e.getMessage(), e);
         }
     }
 

@@ -5,6 +5,7 @@ import com.itau.order.microservice.application.domain.event.OrderStatusChangedEv
 import com.itau.order.microservice.application.domain.event.OrderStatusChangedEventPublisher;
 import com.itau.order.microservice.application.domain.usecase.input.ConfirmPaymentInput;
 import com.itau.order.microservice.application.enums.OrderState;
+import com.itau.order.microservice.application.exceptions.ApplicationException;
 import com.itau.order.microservice.application.ports.output.OrderRepositoryPort;
 
 import java.util.UUID;
@@ -22,7 +23,7 @@ public class ConfirmPaymentUseCase {
         Order order = repositoryPort.findById(UUID.fromString(input.getOrderId()));
 
         if(order == null) {
-            throw new IllegalArgumentException("Não foi possível encontrar o pedido com o ID: " + input.getOrderId());
+            throw new ApplicationException("Não foi possível encontrar o pedido com o ID: " + input.getOrderId());
         }
 
         order.confirmPayment();

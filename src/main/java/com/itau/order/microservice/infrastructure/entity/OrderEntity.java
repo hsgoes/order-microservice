@@ -28,7 +28,7 @@ public class OrderEntity {
     private Double insuredAmount;
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<HistoryEntity> history;
-//    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+//    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
 //    private Map<String, Double> coverages;
     private List<String> assistances;
     private boolean subscriptionAccepted;

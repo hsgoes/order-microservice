@@ -4,14 +4,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CancelSubscriptionInputTest {
+class CancelOrderInputTest {
 
     @Test
     void shouldCreateCancelSubscriptionInputWithValidValues() {
         String orderId = "12345";
         String status = "CANCELED";
 
-        CancelSubscriptionInput input = new CancelSubscriptionInput(orderId, status);
+        CancelOrderInput input = new CancelOrderInput(orderId, status);
 
         assertEquals(orderId, input.getOrderId());
         assertEquals(status, input.getStatus());

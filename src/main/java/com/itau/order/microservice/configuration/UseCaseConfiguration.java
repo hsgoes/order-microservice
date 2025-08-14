@@ -1,8 +1,7 @@
 package com.itau.order.microservice.configuration;
 
 import com.itau.order.microservice.application.domain.event.OrderStatusChangedEventPublisher;
-import com.itau.order.microservice.application.domain.usecase.CancelPaymentUseCase;
-import com.itau.order.microservice.application.domain.usecase.CancelSubscriptionUseCase;
+import com.itau.order.microservice.application.domain.usecase.CancelOrderUseCase;
 import com.itau.order.microservice.application.domain.usecase.ConfirmPaymentUseCase;
 import com.itau.order.microservice.application.domain.usecase.ConfirmSubscriptionUseCase;
 import com.itau.order.microservice.application.ports.output.OrderRepositoryPort;
@@ -26,17 +25,12 @@ public class UseCaseConfiguration {
     }
 
     @Bean
-    public CancelPaymentUseCase cancelPaymentUseCase() {
-        return new CancelPaymentUseCase(orderRepositoryPort, orderStatusChangedEventPublisher);
-    }
-
-    @Bean
     public ConfirmSubscriptionUseCase confirmSubscriptionUseCase() {
         return new ConfirmSubscriptionUseCase(orderRepositoryPort, orderStatusChangedEventPublisher);
     }
 
     @Bean
-    public CancelSubscriptionUseCase cancelSubscriptionUseCase() {
-        return new CancelSubscriptionUseCase(orderRepositoryPort, orderStatusChangedEventPublisher);
+    public CancelOrderUseCase cancelSubscriptionUseCase() {
+        return new CancelOrderUseCase(orderRepositoryPort, orderStatusChangedEventPublisher);
     }
 }

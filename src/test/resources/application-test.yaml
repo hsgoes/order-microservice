@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: username
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  kafka:
+    properties:
+      schema.registry.url: http://localhost:8082
+      auto.register.schemas: true
+      use.latest.version: true
+      value.subject.name.strategy: io.confluent.kafka.serializers.subject.TopicNameStrategy
+      specific.avro.reader: true
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      group-id: order_group
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+fraud:
+  service:
+    url: http://localhost:8081/fraud
+
+topics:
+  insurance-subscription:
+    topic-name: insurance-subscription-topic
+  payment:
+    topic-name: payment-topic
+  order:
+    topic-name: order-topic

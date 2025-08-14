@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @AllArgsConstructor
 @Getter
-public class CancelSubscriptionInput {
+public class CancelOrderInput {
     private String orderId;
     private String status;
 }

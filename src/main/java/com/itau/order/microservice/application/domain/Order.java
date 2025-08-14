@@ -3,6 +3,7 @@ package com.itau.order.microservice.application.domain;
 import com.itau.order.microservice.application.enums.Category;
 import com.itau.order.microservice.application.enums.OrderState;
 import com.itau.order.microservice.application.enums.SalesChannel;
+import com.itau.order.microservice.application.exceptions.ApplicationException;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -50,7 +51,7 @@ public class Order {
         if (this.state == OrderState.VALIDATED || this.state == OrderState.PENDING) {
             setSubscriptionAccepted();
         } else {
-            throw new IllegalStateException("A ordem deve estar validada ou pendente para aceitar a assinatura.");
+            throw new ApplicationException("A ordem deve estar validada ou pendente para aceitar a assinatura.");
         }
     }
 
@@ -58,7 +59,7 @@ public class Order {
         if (this.state == OrderState.VALIDATED || this.state == OrderState.PENDING) {
             setPaymentAccepted();
         } else {
-            throw new IllegalStateException("A ordem deve estar pendente para aceitar o pagamento.");
+            throw new ApplicationException("A ordem deve estar validada ou pendente para aceitar o pagamento.");
         }
     }
 
@@ -66,7 +67,7 @@ public class Order {
         Set<OrderState> validStates = stateSet(this.state);
 
         if (!validStates.contains(state)) {
-            throw new IllegalArgumentException("Não é possível transicionar do estado " +
+            throw new ApplicationException("Não é possível transicionar do estado " +
                     this.state + " para o estado " + state);
         }
 
@@ -79,7 +80,7 @@ public class Order {
         if (this.state == OrderState.APPROVED || this.state == OrderState.CANCELED || this.state == OrderState.REJECTED) {
             setFinishedAt(LocalDateTime.now());
         } else {
-            throw new IllegalStateException("A ordem deve estar aprovada ou rejeitada para ser finalizada.");
+            throw new ApplicationException("A ordem deve estar aprovada ou rejeitada para ser finalizada.");
         }
     }
 

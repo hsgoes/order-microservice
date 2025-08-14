@@ -32,6 +32,6 @@ public class OrderPublisher implements EventPublisher<Order> {
         OrderEvent orderEvent = new OrderEvent(event);
 
         kafkaTemplate.send("order-topic", "", orderEvent);
-        log.info("Order event sent: {}", orderEvent);
+        log.info("Novo evento de order enviado: {}", orderEvent);
     }
 }

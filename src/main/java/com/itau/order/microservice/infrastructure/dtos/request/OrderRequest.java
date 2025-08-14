@@ -4,12 +4,14 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.ToString;
 
 import java.util.List;
 import java.util.Map;
 
 @Getter
 @AllArgsConstructor
+@ToString
 public class OrderRequest {
     @NotBlank(message = "o id do cliente é obrigatório")
     private String customerId;

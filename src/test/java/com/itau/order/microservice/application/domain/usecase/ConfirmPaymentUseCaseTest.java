@@ -5,6 +5,7 @@ import com.itau.order.microservice.application.domain.event.OrderStatusChangedEv
 import com.itau.order.microservice.application.domain.event.OrderStatusChangedEventPublisher;
 import com.itau.order.microservice.application.domain.usecase.input.ConfirmPaymentInput;
 import com.itau.order.microservice.application.enums.OrderState;
+import com.itau.order.microservice.application.exceptions.ApplicationException;
 import com.itau.order.microservice.application.ports.output.OrderRepositoryPort;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -85,7 +86,7 @@ class ConfirmPaymentUseCaseTest {
 
         when(repositoryPort.findById(orderId)).thenReturn(null);
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> useCase.execute(input));
+        ApplicationException exception = assertThrows(ApplicationException.class, () -> useCase.execute(input));
 
         assertEquals("Não foi possível encontrar o pedido com o ID: " + orderId, exception.getMessage());
 

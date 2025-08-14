@@ -4,13 +4,13 @@ import com.itau.order.microservice.application.domain.Order;
 import com.itau.order.microservice.application.enums.Category;
 import com.itau.order.microservice.application.enums.OrderState;
 import com.itau.order.microservice.application.enums.SalesChannel;
-import lombok.Getter;
+import lombok.Data;
 
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-@Getter
+@Data
 public class OrderEvent {
     private UUID id;
     private UUID customerId;

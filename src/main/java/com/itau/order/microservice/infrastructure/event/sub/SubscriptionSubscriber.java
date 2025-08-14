@@ -1,8 +1,8 @@
 package com.itau.order.microservice.infrastructure.event.sub;
 
-import com.itau.order.microservice.application.domain.usecase.CancelSubscriptionUseCase;
+import com.itau.order.microservice.application.domain.usecase.CancelOrderUseCase;
 import com.itau.order.microservice.application.domain.usecase.ConfirmSubscriptionUseCase;
-import com.itau.order.microservice.application.domain.usecase.input.CancelSubscriptionInput;
+import com.itau.order.microservice.application.domain.usecase.input.CancelOrderInput;
 import com.itau.order.microservice.application.domain.usecase.input.ConfirmSubscriptionInput;
 import com.itau.order.microservice.application.ports.input.OrderServicePort;
 import com.itau.order.microservice.infrastructure.event.EventSubscriber;
@@ -17,12 +17,12 @@ public class SubscriptionSubscriber implements EventSubscriber<SubscriptionEvent
 
     private final OrderServicePort orderServicePort;
     private final ConfirmSubscriptionUseCase confirmSubscriptionUseCase;
-    private final CancelSubscriptionUseCase cancelSubscriptionUseCase;
+    private final CancelOrderUseCase cancelOrderUseCase;
 
-    public SubscriptionSubscriber(OrderServicePort orderServicePort, ConfirmSubscriptionUseCase confirmSubscriptionUseCase, CancelSubscriptionUseCase cancelSubscriptionUseCase) {
+    public SubscriptionSubscriber(OrderServicePort orderServicePort, ConfirmSubscriptionUseCase confirmSubscriptionUseCase, CancelOrderUseCase cancelOrderUseCase) {
         this.orderServicePort = orderServicePort;
         this.confirmSubscriptionUseCase = confirmSubscriptionUseCase;
-        this.cancelSubscriptionUseCase = cancelSubscriptionUseCase;
+        this.cancelOrderUseCase = cancelOrderUseCase;
     }
 
     @Override
@@ -34,14 +34,14 @@ public class SubscriptionSubscriber implements EventSubscriber<SubscriptionEvent
         if (message.getSubscriptionState().equals(SubscriptionState.ACCEPTED))
             confirmSubscriptionUseCase.execute(toConfirmInput(message));
         else
-            cancelSubscriptionUseCase.execute(toCancelInput(message));
+            cancelOrderUseCase.execute(toCancelInput(message));
     }
 
     public ConfirmSubscriptionInput toConfirmInput(SubscriptionEvent message) {
         return new ConfirmSubscriptionInput(message.getOrderId().toString(), String.valueOf(message.getSubscriptionState()));
     }
 
-    public CancelSubscriptionInput toCancelInput(SubscriptionEvent message) {
-        return new CancelSubscriptionInput(message.getOrderId().toString(), String.valueOf(message.getSubscriptionState()));
+    public CancelOrderInput toCancelInput(SubscriptionEvent message) {
+        return new CancelOrderInput(message.getOrderId().toString(), String.valueOf(message.getSubscriptionState()));
     }
 }

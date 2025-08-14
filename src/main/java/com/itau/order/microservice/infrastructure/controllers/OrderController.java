@@ -76,7 +76,7 @@ public class OrderController implements OrderAPI {
 
     @Override
     @PatchMapping(path = "/cancel/{orderId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<OrderResponse> cancelOrder(@PathVariable("id") String orderId) {
+    public ResponseEntity<OrderResponse> cancelOrder(@PathVariable("orderId") String orderId) {
         Order result = service.cancelOrder(orderId);
 
         if (result == null) {
